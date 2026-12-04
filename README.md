@@ -1,73 +1,187 @@
-# BIQDADDY News · บอทข่าวเช้าใน LINE
+# BIQDADDY News · ทำบอทข่าวเช้าบน LINE
 
-ให้บอทส่งพาดหัวข่าวเข้ากลุ่ม LINE หรือแชตส่วนตัวทุกเช้า **08:30 น. เวลาไทย** เปิดข้อความเดียว ปัดเลือก SEO / Search / AI แล้วแตะพาดหัวเพื่ออ่านจากเว็บต้นทาง
+ตั้งบอทของคุณให้ดึงพาดหัวจาก **Search Engine Journal, Google Search Blog และ Hugging Face** แล้วส่งเข้า LINE ทุกเช้า **08:30 น. เวลาไทย** ปัดดูหมวด SEO / Search / AI แล้วแตะพาดหัวเพื่อเปิดเว็บต้นทาง
 
-**[ดาวน์โหลดไฟล์บอท](https://github.com/biqdaddy-dev/line-news-bot/releases/latest/download/line-news-bot.mjs)** · [เปิดอ่านโค้ดบน GitHub](./line-news-bot.mjs)
+**[ดาวน์โหลดไฟล์บอท](https://github.com/biqdaddy-dev/line-news-bot/releases/latest/download/line-news-bot.mjs)** · [ดูโค้ด](./line-news-bot.mjs)
 
-- [ดูภาพประกอบการตั้งค่า LINE และ Cloudflare](./docs/setup-visual-guide.md)
-- [ตั้งรูปโปรไฟล์ รูปปก และรูปแบบการ์ดข่าว LINE](./docs/line-appearance.md)
-- [ตั้งให้เพจ Facebook ส่งลิงก์ทาง Messenger เมื่อมีคนคอมเมนต์](./docs/facebook-messenger.md)
-- [ตัวโพสต์และคอมเมนต์แรกพร้อมคัดลอก](./docs/facebook-copy.md)
+[ค่าใช้จ่าย](#ค่าใช้จ่ายและบัตร) · [เริ่มติดตั้ง](#1-สร้างบัญชี-line-oa) · [ดูการ์ดจริง](#6-เลือกแชตและทดสอบ) · [แก้ปัญหา](#ถ้าติดตรงไหน)
 
-เตรียมบัญชี LINE และบัญชี Cloudflare ของตัวเอง ทำผ่านเบราว์เซอร์บนคอมได้ทั้งหมด เมื่อเสร็จแล้ว Cloudflare จะรันบอทให้แม้ปิดคอม
+## ค่าใช้จ่ายและบัตร
 
-### 1. สร้างบัญชี LINE ให้บอท
+**เริ่มได้ฟรีและไม่ต้องใส่บัตร** สำหรับการสร้าง LINE OA แบบฟรี เปิด Messaging API ตั้ง Webhook และสร้าง Worker ด้วย **Workers Free** ตามขั้นตอนนี้ ใช้ URL `workers.dev` ที่ Cloudflare ให้มาได้เลย
 
-1. เข้า [LINE Official Account Manager](https://manager.line.biz/) แล้วเลือก **บัญชี → สร้างใหม่** กรอกข้อมูลบัญชี อ่านข้อกำหนด แล้วกด **ตกลง** ในหน้า **ตรวจสอบรายละเอียด** ให้ตรวจข้อมูลและกด **เสร็จสิ้น** เมื่อขึ้นว่า **สร้าง LINE ออฟฟิเชียลแอคเคาท์แล้ว** ให้กด **ไป LINE Official Account Manager** [ดูภาพการสร้างบัญชี](./docs/setup-visual-guide.md#สร้างบัญชี-line-oa)
-2. เปิดบัญชีใหม่แล้วผ่านหน้าต้อนรับ หากต้องการใส่รูป ให้เปิด **โปรไฟล์ธุรกิจ → ตั้งค่าข้อมูลโปรไฟล์** แล้วอัปโหลดที่ **รูปโปรไฟล์** และ **รูปพื้นหลัง** [ดูภาพและวิธีใส่รูป](./docs/line-appearance.md#ตั้งรูปโปรไฟล์และปกของ-line-official-account)
-3. เข้า **ตั้งค่า → Messaging API → ใช้ Messaging API** เลือกโพรไวเดอร์ของคุณ แล้วอ่านข้อกำหนดและกด **ยอมรับ** สำหรับบัญชีสาธิต ช่อง URL นโยบายและข้อกำหนดของโพรไวเดอร์ในหน้าถัดไปเว้นว่างได้ ให้กด **ตกลง** จากนั้นตรวจชื่อบัญชีและโพรไวเดอร์ในหน้าสุดท้ายก่อนกด **ตกลง** อีกครั้ง [ดูภาพขั้นเปิด Messaging API](./docs/setup-visual-guide.md#เปิด-messaging-api)
+- **LINE OA ไทย** แผนฟรีมีโควตาส่งข้อความ **300 ข้อความต่อเดือน** ข่าวที่ส่งตามเวลานับตามจำนวนคนที่ได้รับ เช่น ส่งวันละครั้งเข้ากลุ่มที่มีคนรับ 5 คน เป็นประมาณ 150 ข้อความในเดือน 30 วัน คำสั่ง **รหัสห้อง** และ **ข่าววันนี้** เป็นข้อความตอบกลับผ่าน Reply API ซึ่งไม่นับรวมใน 300 ข้อความนี้ [แพ็กเกจ LINE OA ไทย](https://lineforbusiness.com/th/service/line-oa-features) · [วิธีนับข้อความ](https://developers.line.biz/en/docs/messaging-api/pricing/)
+- **Cloudflare Workers Free** รองรับ Webhook และตั้ง Cron ได้ มีโควตา **100,000 คำขอต่อวัน** และ **5 Cron Triggers ต่อบัญชี** พร้อมเพดานการประมวลผลของแผนฟรี [Workers Free และการสมัคร](https://www.cloudflare.com/products/workers/) · [ข้อจำกัด Workers](https://developers.cloudflare.com/workers/platform/limits/)
+- **ตั้งแต่ 1 ก.พ. 2570** LINE ไทยประกาศปรับการใช้ Reply API เป็นแบบผ่าน Agency Partner พร้อมโควตาตอบฟรี **25,000 ข้อความต่อเดือน** โปรดตรวจรายละเอียดการลงทะเบียนจากประกาศก่อนใช้งานหลังวันดังกล่าว [ประกาศ LINE ไทย](https://lineforbusiness.com/th/news/20261030)
 
-### 2. วางโค้ดบน Cloudflare
+ใช้เบราว์เซอร์บนคอมเพื่อตั้งค่า ส่วนตอนทดสอบใช้แอป LINE บนมือถือหรือคอมก็ได้ ภาพประกอบมาจาก Demo ที่ทดสอบจริงและปิดข้อมูลสำคัญไว้
 
-1. เข้า [Cloudflare Dashboard](https://dash.cloudflare.com/) เลือก **Compute → Workers & Pages → Create application → Start with Hello World!** ตั้งชื่อแล้วกด **Deploy**
-2. เปิด Worker ที่เพิ่งสร้าง กด **Edit code**
-3. เปิดไฟล์ `line-news-bot.mjs` ที่ดาวน์โหลดด้วยโปรแกรมอ่านข้อความ เช่น Notepad หรือเปิดไฟล์บน GitHub แล้วกด **Copy raw file** คัดลอกโค้ดทั้งหมดไปวางแทนโค้ดเดิมใน Worker แล้วกด **Deploy** อีกครั้ง
-4. คัดลอก URL ของ Worker ที่ลงท้ายด้วย `workers.dev` เก็บไว้ใช้ในข้อ 4
+## 1. สร้างบัญชี LINE OA
 
-### 3. เชื่อมบัญชี LINE กับ Worker
+1. เข้า [LINE Official Account Manager](https://manager.line.biz/) แล้วเลือก **บัญชี → สร้างใหม่** ลงชื่อเข้าใช้หรือสร้าง **LINE Business ID** หากระบบถาม ถ้ามีให้เลือกประเภทบัญชี ให้เลือก **บัญชีทั่วไป**
+2. กรอก **ชื่อบัญชี**, **อีเมล**, **ประเทศที่ตั้งบริษัท & ธุรกิจ** และ **ประเภทธุรกิจ** ช่องที่มีจุดสีเขียวเป็นช่องบังคับ ให้ใช้อีเมลที่คุณเข้าถึงได้ ในภาพช่องอีเมลว่างเพื่อปิดข้อมูลส่วนตัว
 
-เปิด [LINE Developers Console](https://developers.line.biz/console/) เลือก **Provider → ช่องของบอท** แล้วเปิด Cloudflare อีกแท็บ ไปที่ **Worker ของเรา → Settings → Runtime variables and secrets → Add variable** เลือก **Production** ติ๊ก **Secret** แล้วใส่ชื่อและค่าตามนี้
+   ![แบบฟอร์มสร้าง LINE OA แสดงจุดสีเขียวข้างอีเมลที่บังคับกรอก](./docs/images/line-create-account.jpg)
 
-| ช่อง Key ใน Cloudflare | สิ่งที่ต้องคัดลอกมาวางในช่อง Value |
-| --- | --- |
-| `LINE_SECRET` | LINE แท็บ **Basic settings → Channel secret** |
-| `LINE_TOKEN` | LINE แท็บ **Messaging API → Channel access token (long-lived) → Issue** แล้วคัดลอก token |
+3. อ่านข้อกำหนดแล้วกด **ตกลง** ในหน้า **ตรวจสอบรายละเอียด** ตรวจข้อมูลแล้วกด **เสร็จสิ้น** เมื่อสร้างสำเร็จ กด **ไป LINE Official Account Manager**
+4. หากพบหน้า **ข้อตกลงเกี่ยวกับการใช้ข้อมูล** ให้อ่านและยอมรับเพื่อไปต่อ ในหน้า **ยินดีต้อนรับ** กด **ต่อไป** แล้วกด **ไปหน้าหลัก** ในหน้าเพิ่มเพื่อน
 
-เพิ่มแต่ละรายการแล้วกด **Add variable and deploy** หรือ **Add N variables and deploy** ตามจำนวนที่เพิ่ม เก็บค่าคีย์จริงทั้งสองไว้ใน Cloudflare เท่านั้น
+<details>
+<summary>ภาพข้อ 3–4 · ยืนยันการสร้างและผ่านหน้าต้อนรับ</summary>
 
-[ภาพที่ 1 และ 2 · จุดคัดลอกคีย์ LINE และช่องกรอกใน Cloudflare](./docs/setup-visual-guide.md#คีย์-line-และ-secrets)
+![ปุ่มตกลงหลังข้อกำหนดการใช้บริการ](./docs/images/line-create-confirmation.jpg)
 
-### 4. ใส่ Webhook แล้วเลือกแชตที่จะรับข่าว
+![หน้าตรวจสอบรายละเอียดและปุ่มเสร็จสิ้น](./docs/images/line-review-and-finish.jpg)
 
-1. ใน LINE Developers Console เปิดแท็บ **Messaging API → Webhook URL → Edit**
-2. วาง URL จริงจากข้อ 2 แล้วเติม `/webhook` ต่อท้าย ตัวอย่างเช่น `https://my-news.example.workers.dev/webhook` กด **Update → Verify** เมื่อขึ้น **Success** ให้เปิด **Use webhook**
-3. สแกน QR ของบอทในแท็บ **Messaging API** เพื่อเพิ่มเพื่อน เลือกปลายทางหนึ่งห้องต่อ Worker
-   - **รับในแชตส่วนตัว** เปิดแชตกับบอทแล้วพิมพ์ **รหัสห้อง**
-   - **รับในกลุ่ม** เปิด **Allow bot to join group chats** ในแท็บเดียวกัน เชิญบอทเข้ากลุ่มแล้วพิมพ์ **รหัสห้อง** ในกลุ่มนั้น LINE อนุญาตให้มีกลุ่มละหนึ่ง Official Account
-4. คัดลอกเฉพาะรหัสที่บอทตอบ กลับไป **Runtime variables and secrets → Add variable** ตั้ง **Key** เป็น `TARGET_ID` วางรหัสใน **Value** ติ๊ก **Secret** แล้วกด **Add variable and deploy** ตามที่หน้าจอแสดง
-5. พิมพ์ **ข่าววันนี้** ในแชตเดิม ถ้าเห็นการ์ด 3 หมวด ลองแตะหัวข่าวเพื่อเปิดบทความต้นทาง
-6. ถ้า LINE ส่งข้อความตอบกลับทั่วไปมาคู่กับการ์ด ให้ไปที่ **LINE Official Account Manager → ตั้งค่า → ตั้งค่าการตอบกลับ** แล้วปิด **ข้อความตอบกลับอัตโนมัติ** โดยเปิด **Webhook** ไว้
+![หน้าสร้างสำเร็จและปุ่มไป LINE Official Account Manager](./docs/images/line-account-created.jpg)
 
-[ภาพที่ 3 · ช่อง Webhook URL และปุ่ม Verify](./docs/setup-visual-guide.md#webhook-และห้องรับข่าว)
+![หน้าต้อนรับและปุ่มต่อไป](./docs/images/line-welcome-first.jpg)
 
-### 5. ตั้งเวลาส่งทุกเช้า
+![หน้าเพิ่มเพื่อนและปุ่มไปหน้าหลัก](./docs/images/line-welcome-add-friends.jpg)
 
-ใน Cloudflare เปิด **Worker ของเรา → Settings → Trigger events → Cron triggers → Add** เลือกแท็บ **Cron expression** ใส่ `30 1 * * *` แล้วกด **Add** เวลานี้คือ 01:30 UTC หรือ **08:30 น. เวลาไทย** การตั้งเวลาใหม่อาจใช้เวลาถึง 15 นาทีจึงมีผล
+</details>
 
-[ภาพที่ 4 และ 5 · ช่อง Cron และตัวอย่างการ์ดข่าว](./docs/setup-visual-guide.md#เวลาส่งและตัวอย่างข้อความ)
+### ตั้งรูปโปรไฟล์และรูปพื้นหลัง
 
-### อยากเปลี่ยนเว็บที่อ่าน
+ใน LINE Official Account Manager เลือก **โปรไฟล์ธุรกิจ → ตั้งค่าข้อมูลโปรไฟล์** แล้วอัปโหลด **รูปโปรไฟล์** และ **รูปพื้นหลัง** ดูตำแหน่งครอปก่อนยืนยัน
 
-เปิด **Edit code** แล้วดูรายการ `feeds` ที่ต้นไฟล์ ตัวอย่างมี Search Engine Journal, Google Search Blog และ Hugging Face ถ้าจะเพิ่มเว็บ ให้คัดลอกแถวเดิม ใส่ชื่อเว็บใน `name` ใส่ลิงก์ **RSS หรือ Atom** ใน `url` เลือก `category` เป็น `SEO`, `Search` หรือ `AI` แล้วกด **Deploy**
+<details>
+<summary>ภาพเมนูและช่องอัปโหลดทั้งสองรูป</summary>
 
-บอทอ่านฟีดตอนถึงเวลาส่งหรือเมื่อพิมพ์ **ข่าววันนี้** เลือกพาดหัวที่มีวันเผยแพร่หรือวันที่อัปเดตใน 24 ชั่วโมงล่าสุด เรียงใหม่ก่อน การ์ดหนึ่งใบมีได้สูงสุด 8 ข่าว หมวดที่มีข่าวมากจะขึ้นใบต่อ เช่น **ข่าว SEO 1/2** ใต้พาดหัวมีไอคอนของเว็บไซต์ ชื่อแหล่ง และเวลาไทย หมวดที่ยังไม่มีข่าวจะแสดงข้อความแจ้งในหมวดนั้น
+![เมนูโปรไฟล์ธุรกิจบนแถบเมนู](./docs/images/line-manager-profile-menu.jpg)
 
-### ถ้าติดตรงไหน
+![รูปโปรไฟล์ของบัญชีสาธิตหลังอัปโหลด](./docs/images/line-demo-profile-photo.jpg)
 
-- **Verify ไม่ผ่าน** ตรวจ URL ให้ลงท้ายด้วย `/webhook` ตรวจว่า `LINE_SECRET` มาจากช่อง LINE ที่กำลังตั้งค่า แล้วกด **Deploy** ใน Cloudflare ก่อนกด **Verify** อีกครั้ง
-- **พิมพ์ “รหัสห้อง” แล้วเงียบ** ตรวจว่าเปิด **Use webhook** และใส่ `LINE_TOKEN` แล้ว คำสั่งนี้ใช้ตอนที่ยังไม่ได้ตั้ง `TARGET_ID` หากต้องการเปลี่ยนห้อง ให้ลบ `TARGET_ID` จาก Worker กด **Deploy** แล้วทำข้อ 4 ซ้ำในห้องใหม่
-- **สั่ง “ข่าววันนี้” ได้ แต่ข่าวเช้าไม่มา** ตรวจตารางเวลาใน **Cron Triggers** และโควตาส่งข้อความของ LINE OA การตอบในแชตกับการส่งตามเวลาใช้คนละวิธี
+![รูปพื้นหลังของบัญชีสาธิตหลังอัปโหลด](./docs/images/line-demo-profile-cover.jpg)
 
-คู่มือทางการของ [LINE Messaging API](https://developers.line.biz/en/docs/messaging-api/building-bot/), [Cloudflare Secrets](https://developers.cloudflare.com/workers/configuration/secrets/) และ [Cloudflare Cron Triggers](https://developers.cloudflare.com/workers/configuration/cron-triggers/)
+</details>
+
+## 2. เปิด Messaging API
+
+1. ใน LINE Official Account Manager เปิด **ตั้งค่า → Messaging API** เมื่อขึ้น **ไม่ใช้งาน** ให้กด **ใช้ Messaging API**
+
+   ![ตำแหน่งเมนู Messaging API ในไซด์บาร์ตั้งค่า](./docs/images/line-manager-messaging-sidebar.jpg)
+
+2. เลือกหรือสร้าง **โพรไวเดอร์** ที่จะดูแลบอท อ่านข้อกำหนด แล้วกด **ยอมรับ**
+3. หน้าถัดไปมีช่อง URL **นโยบายความเป็นส่วนตัว** และ **ข้อกำหนดการใช้บริการ** ของโพรไวเดอร์ ทั้งสองช่องมีป้าย **ไม่ระบุก็ได้** ในบัญชีสาธิตจึงกด **ตกลง** ได้โดยเว้นว่าง
+4. ตรวจชื่อบัญชีและโพรไวเดอร์ในกล่องยืนยัน แล้วกด **ตกลง** เมื่อสถานะขึ้น **กำลังใช้งาน** จึงไปขั้นถัดไป เลือกโพรไวเดอร์ให้ตรงกับบัญชีตั้งแต่แรก เพราะ LINE ไม่ให้เปลี่ยนหลังเชื่อมแล้ว [เอกสาร LINE Developers](https://developers.line.biz/en/docs/messaging-api/getting-started/)
+
+<details>
+<summary>ภาพข้อ 1–4 · เปิดใช้งาน เลือกโพรไวเดอร์ และตรวจสถานะ</summary>
+
+![ปุ่มใช้ Messaging API เมื่อสถานะยังไม่ใช้งาน](./docs/images/line-manager-enable-messaging.jpg)
+
+![หน้าเลือกโพรไวเดอร์และปุ่มยอมรับ](./docs/images/line-manager-provider.jpg)
+
+![ช่อง URL นโยบายและข้อกำหนดที่ระบุว่าไม่ระบุก็ได้](./docs/images/line-messaging-policy.jpg)
+
+![กล่องยืนยันชื่อบัญชีและโพรไวเดอร์](./docs/images/line-messaging-provider-confirm.jpg)
+
+![Messaging API ขึ้นสถานะกำลังใช้งาน](./docs/images/line-manager-messaging-active.jpg)
+
+</details>
+
+## 3. สร้าง Worker และวางโค้ด
+
+1. เข้า [Cloudflare Dashboard](https://dash.cloudflare.com/) ใช้ **Workers Free** แล้วเปิด **Compute → Workers & Pages → Create application → Start with Hello World!** ตั้ง **Worker name** แล้วกด **Deploy**
+
+   ![หน้า Deploy Hello World แสดงช่อง Worker name และปุ่ม Deploy](./docs/images/cloudflare-create-worker.jpg)
+
+2. เปิด Worker ที่สร้างแล้วกด **Edit code** ดาวน์โหลด `line-news-bot.mjs` จากปุ่มด้านบน เปิดด้วยโปรแกรมอ่านข้อความ แล้วคัดลอกโค้ดทั้งหมดมาวางแทนโค้ดใน `worker.js` กด **Deploy** อีกครั้ง หากขึ้นว่าแก้ได้เฉพาะเวอร์ชันล่าสุด ให้เลือกเวอร์ชัน **Latest** ในตัวแก้โค้ด
+3. กด **Visit** หรือคัดลอก URL `https://…workers.dev` จากหน้า **Overview** เก็บไว้ใช้ในขั้น Webhook
+
+   ![ตำแหน่งปุ่ม Visit และ Deploy ในตัวแก้โค้ด Cloudflare](./docs/images/cloudflare-editor-deploy.jpg)
+
+## 4. เก็บคีย์ LINE ใน Cloudflare
+
+1. เข้า [LINE Developers Console](https://developers.line.biz/console/) เลือกโพรไวเดอร์และช่องของ OA ที่เพิ่งตั้งค่า
+2. เปิด **Basic settings → Channel secret** แล้วคัดลอกค่าไว้สำหรับ `LINE_SECRET`
+3. เปิด **Messaging API → Channel access token (long-lived)** ถ้ายังไม่มีโทเคน ให้กด **Issue** แล้วคัดลอกไว้สำหรับ `LINE_TOKEN`
+
+<details>
+<summary>ภาพข้อ 1–3 · จุดคัดลอก Channel secret และ Channel access token</summary>
+
+![หน้าและแท็บของช่อง Messaging API ใน LINE Developers](./docs/images/line-dev-channel-tabs.jpg)
+
+![ตำแหน่ง Channel secret โดยปิดค่าจริงไว้](./docs/images/line-dev-channel-secret.jpg)
+
+![ตำแหน่งปุ่ม Issue สำหรับ Channel access token แบบ long-lived](./docs/images/line-dev-token-issue.jpg)
+
+</details>
+
+4. กลับไปที่ Cloudflare เลือก **Worker → Settings → Runtime variables and secrets → Add variable** ในเมนูด้านขวาชื่อ **Variables and secrets**
+
+   ![เมนูด้านขวาของ Worker Settings แสดง Variables and secrets](./docs/images/cf-settings-nav.jpg)
+
+5. เลือก **Production** ใส่ชื่อในช่อง **Key** กับค่าจาก LINE ในช่อง **Value** แล้วติ๊ก **Secret** ทำให้ครบทั้งสองค่า
+
+   | Key | Value |
+   | --- | --- |
+   | `LINE_SECRET` | ค่าจาก **Channel secret** |
+   | `LINE_TOKEN` | ค่าจาก **Channel access token (long-lived)** |
+
+   ![ฟอร์ม Add environment variable แสดง Production ช่อง Key และตัวเลือก Secret](./docs/images/cloudflare-add-secret.jpg)
+
+6. กด **Add 1 variable and deploy** หรือ **Add 2 variables and deploy** ตามจำนวนที่กรอก หลัง Deploy ทั้งสองแถวควรขึ้น **Secret** และ **Value encrypted** เก็บค่าจริงไว้ใน Cloudflare [เอกสาร Cloudflare Secrets](https://developers.cloudflare.com/workers/configuration/secrets/#via-the-dashboard)
+
+   ![Cloudflare แสดง Secret ทั้งสองแถวโดยปิดค่าจริง](./docs/images/cf-demo-encrypted-secrets.jpg)
+
+## 5. ใส่ Webhook ใน LINE
+
+1. ใน LINE Developers Console เปิด **Messaging API → Webhook URL → Edit** วาง URL ของ Worker แล้วเติม `/webhook` ต่อท้าย เช่น `https://my-news.example.workers.dev/webhook` กด **Update**
+
+   ![ช่อง Webhook URL และปุ่ม Update โดยเว้น URL จริงไว้](./docs/images/line-webhook-edit-empty.jpg)
+
+2. กด **Verify** เมื่อขึ้น **Success** ให้กด **OK** แล้วเปิด **Use webhook** [คู่มือ Webhook ของ LINE](https://developers.line.biz/en/docs/messaging-api/building-bot/#setting-webhook-url)
+
+   ![LINE Developers แสดงผล Verify ว่า Success](./docs/images/line-webhook-verify-success.jpg)
+
+   ![สวิตช์ Use webhook ที่เปิดแล้ว](./docs/images/line-webhook-enabled.jpg)
+
+## 6. เลือกแชตและทดสอบ
+
+1. สแกน QR ในแท็บ **Messaging API** เพื่อเพิ่มบอทเป็นเพื่อน เลือกแชตที่จะรับข่าวหนึ่งห้องต่อ Worker
+   - **แชตส่วนตัว** เปิดแชตกับบอท
+   - **กลุ่ม** เปิด **Allow bot to join group chats** ใน LINE Developers แล้วเชิญบอทเข้ากลุ่ม LINE อนุญาตให้มี OA หนึ่งบัญชีต่อกลุ่ม [คู่มือ LINE สำหรับกลุ่ม](https://developers.line.biz/en/docs/messaging-api/group-chats/)
+2. พิมพ์ **รหัสห้อง** ในแชตที่เลือก แล้วคัดลอกเฉพาะรหัสที่บอทตอบกลับ
+3. ใน Cloudflare กลับไปที่ **Runtime variables and secrets → Add variable** เลือก **Production** ใส่ `TARGET_ID` ในช่อง **Key** วางรหัสใน **Value** ติ๊ก **Secret** แล้วกด **Add 1 variable and deploy**
+
+   ![ตาราง Cloudflare แสดง TARGET_ID เป็น Secret และ Value encrypted](./docs/images/cf-demo-target-encrypted.jpg)
+
+4. พิมพ์ **ข่าววันนี้** ในแชตเดิม ปัดดูหมวด SEO / Search / AI แล้วแตะพาดหัวเพื่อเปิดบทความต้นทาง ภาพนี้มาจากการทดสอบจริง รอบนั้นหมวด Search ไม่มีข่าวใหม่ใน 24 ชั่วโมง
+
+   ![การ์ดข่าวจริงจาก BIQDADDY News Demo แยกหมวด SEO Search และ AI](./docs/images/line-live-carousel.png)
+
+ถ้ามีข้อความตอบกลับทั่วไปมาคู่กับการ์ด เปิด LINE Official Account Manager → **ตั้งค่า → ตั้งค่าการตอบกลับ** แล้วปิด **ข้อความตอบกลับอัตโนมัติ** โดยเปิด **Webhook** ไว้
+
+<details>
+<summary>ภาพเมนูสำหรับปิดข้อความตอบกลับอัตโนมัติ</summary>
+
+![ไซด์บาร์ตั้งค่าการตอบกลับ แสดง Webhook เปิดและข้อความตอบกลับอัตโนมัติปิด](./docs/images/line-manager-auto-reply-off.jpg)
+
+</details>
+
+## 7. ตั้งเวลาส่งทุกเช้า
+
+1. ใน Cloudflare เปิด **Worker → Settings → Trigger events** ที่ **Cron triggers** กด **Add**
+2. เลือกแท็บ **Cron expression** ใส่ `30 1 * * *` แล้วกด **Add** เวลาที่แสดงคือ **01:30 UTC** ตรงกับ **08:30 น. เวลาไทย** การตั้งค่าอาจใช้เวลาถึง 15 นาทีจึงมีผล [เอกสาร Cloudflare Cron Triggers](https://developers.cloudflare.com/workers/configuration/cron-triggers/)
+
+   ![ช่อง Cron expression แสดง 30 1 * * * และเวลาส่ง 01:30 UTC](./docs/images/cloudflare-cron-expression.jpg)
+
+3. เช็กว่ามีตารางเวลาใน **Cron triggers** แล้วตรวจแชตเมื่อถึงรอบส่งจริง
+
+## เพิ่มเว็บข่าวของคุณ
+
+เปิด **Edit code** แล้วดูรายการ `feeds` ต้นไฟล์ คัดลอกแถวเดิม ใส่ชื่อเว็บใน `name` ใส่ URL ฟีด **RSS หรือ Atom** ใน `url` แล้วเลือก `category` เป็น `SEO`, `Search` หรือ `AI` กด **Deploy** เมื่อแก้เสร็จ
+
+บอทอ่านฟีดเมื่อถึงรอบส่งหรือเมื่อพิมพ์ **ข่าววันนี้** เลือกข่าวที่เผยแพร่หรืออัปเดตใน 24 ชั่วโมงล่าสุด การ์ดหนึ่งใบมีได้สูงสุด 8 ข่าว หากมีมากกว่านั้นจะขึ้นใบต่อ ใต้พาดหัวมีไอคอนเว็บ ชื่อแหล่งข่าว และเวลาไทย
+
+## ถ้าติดตรงไหน
+
+- **Verify ไม่ผ่าน** เช็กว่า URL ขึ้นต้นด้วย `https://` และลงท้ายด้วย `/webhook` จากนั้นตรวจ `LINE_SECRET` ว่ามาจากช่อง LINE เดียวกันและ Deploy แล้ว
+- **พิมพ์รหัสห้องแล้วเงียบ** เช็กว่าเปิด **Use webhook** และตั้ง `LINE_TOKEN` แล้ว คำสั่งนี้ใช้ได้ก่อนตั้ง `TARGET_ID` เท่านั้น เมื่อต้องการเปลี่ยนห้อง ให้ลบ `TARGET_ID` จาก Worker กด Deploy แล้วขอรหัสในห้องใหม่
+- **พิมพ์ข่าววันนี้ได้ แต่ข่าวตามเวลาไม่มา** เช็ก Cron และโควตาส่งข้อความของ LINE OA รวมถึงดู **View events** ในส่วน **Trigger events** ของ Worker
+
+[ตั้งชื่อและรูปกลุ่ม LINE](./docs/line-appearance.md) · [โพสต์ Facebook พร้อมคัดลอก](./docs/facebook-copy.md) · [ตัวอย่างระบบส่งลิงก์จากคอมเมนต์](./docs/facebook-messenger.md)
 
 หากแจกไฟล์ต่อ ให้เก็บข้อความสิทธิ์ของไลบรารีอ่าน XML ที่อยู่ในไฟล์ไว้ด้วย

@@ -4,6 +4,7 @@
 
 **[ดาวน์โหลดไฟล์บอท](https://github.com/biqdaddy-dev/line-news-bot/releases/latest/download/line-news-bot.mjs)** · [เปิดอ่านโค้ดบน GitHub](./line-news-bot.mjs)
 
+- [ดูภาพประกอบการตั้งค่า LINE และ Cloudflare](./docs/setup-visual-guide.md)
 - [ตั้งรูปโปรไฟล์ รูปปก และรูปแบบการ์ดข่าว LINE](./docs/line-appearance.md)
 - [ตั้งให้เพจ Facebook ส่งลิงก์ทาง Messenger เมื่อมีคนคอมเมนต์](./docs/facebook-messenger.md)
 - [ตัวโพสต์และคอมเมนต์แรกพร้อมคัดลอก](./docs/facebook-copy.md)
@@ -34,6 +35,8 @@
 
 กด **Deploy** เพื่อบันทึก เก็บค่าจริงทั้งสองไว้ใน Cloudflare เท่านั้น
 
+[ภาพที่ 1 และ 2 · จุดคัดลอกคีย์ LINE และช่องกรอกใน Cloudflare](./docs/setup-visual-guide.md#คีย์-line-และ-secrets)
+
 ### 4. ใส่ Webhook แล้วเลือกแชตที่จะรับข่าว
 
 1. ใน LINE Developers Console เปิดแท็บ **Messaging API → Webhook URL → Edit**
@@ -44,9 +47,13 @@
 4. คัดลอกเฉพาะรหัสที่บอทตอบ กลับไป **Variables and Secrets → Add → Secret** ใน Cloudflare ตั้งชื่อ `TARGET_ID` วางรหัสในช่อง **Value** แล้วกด **Deploy**
 5. พิมพ์ **ข่าววันนี้** ในแชตเดิม ถ้าเห็นการ์ด 3 หมวด ลองแตะหัวข่าวเพื่อเปิดบทความต้นทาง
 
+[ภาพที่ 3 · ช่อง Webhook URL และปุ่ม Verify](./docs/setup-visual-guide.md#webhook-และห้องรับข่าว)
+
 ### 5. ตั้งเวลาส่งทุกเช้า
 
 ใน Cloudflare เปิด **Worker ของเรา → Settings → Triggers → Cron Triggers** เพิ่มตารางเวลา `30 1 * * *` แล้วบันทึก เวลานี้คือ 01:30 UTC หรือ **08:30 น. เวลาไทย** การตั้งเวลาใหม่อาจใช้เวลาถึง 15 นาทีจึงมีผล
+
+[ภาพที่ 4 และ 5 · ช่อง Cron และตัวอย่างการ์ดข่าว](./docs/setup-visual-guide.md#เวลาส่งและตัวอย่างข้อความ)
 
 ### อยากเปลี่ยนเว็บที่อ่าน
 

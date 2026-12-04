@@ -1,6 +1,6 @@
 # ดูช่องที่ต้องกรอกใน LINE และ Cloudflare
 
-เปิดหน้านี้เทียบกับ [คู่มือติดตั้งฉบับเต็ม](../README.md) แล้วใช้ข้อมูลจากบัญชีและ Worker ของคุณเอง ภาพแบบฟอร์มสร้าง LINE OA และภาพ Cloudflare จับจากเบราว์เซอร์เมื่อ 4 ธ.ค. 2569 โดยใช้บัญชีและ Worker สาธิต ปิดส่วนที่ระบุบัญชี และเว้นค่าคีย์ไว้ ภาพฝั่ง LINE Developers และตัวอย่างข้อความมีป้ายระบุว่าเป็นภาพจำลอง
+เปิดหน้านี้เทียบกับ [คู่มือติดตั้งฉบับเต็ม](../README.md) แล้วใช้ข้อมูลจากบัญชีและ Worker ของคุณเอง ภาพขั้นตอนติดตั้งมาจาก LINE Official Account Manager, LINE Developers Console และ Cloudflare เมื่อ 4 ธ.ค. 2569 โดยใช้บัญชีและ Worker สาธิต ภาพตัดเฉพาะส่วนที่ต้องใช้และปิดข้อมูลบัญชีหรือคีย์ในจุดที่จำเป็น
 
 ## สร้างบัญชี LINE OA
 
@@ -76,12 +76,24 @@
 
 ![ภาพหน้าจอ Cloudflare จริง แสดงช่อง Key เป็น LINE_SECRET และติ๊ก Secret โดยเว้นช่อง Value ไว้](./images/cloudflare-add-secret.jpg)
 
+ถ้าหาตำแหน่งไม่เจอ ให้ใช้เมนูด้านขวาของหน้า **Settings** แล้วเลือก **Variables and secrets**
+
+![เมนูด้านขวาของหน้า Settings ใน Cloudflare แสดง Variables and secrets และ Trigger events](./images/cf-settings-nav.jpg)
+
+หลัง Deploy ให้เช็กว่าทั้งสองแถวแสดงประเภท **Secret** และค่าเป็น **Value encrypted**
+
+![ตาราง Cloudflare แสดง LINE_SECRET และ LINE_TOKEN ในสถานะ Value encrypted](./images/cf-demo-encrypted-secrets.jpg)
+
 ## Webhook และห้องรับข่าว
 
 **3. วาง URL ของ Worker ตามด้วย `/webhook`** ใน LINE Developers Console → **Messaging API → Webhook URL → Edit** แล้วกด **Update → Verify** เมื่อขึ้น **Success** ให้เปิด **Use webhook** ถ้าจะใช้กับกลุ่ม ให้เปิด **Allow bot to join group chats** แล้วเชิญ OA เข้ากลุ่ม  
 [คู่มือตั้ง Webhook](https://developers.line.biz/en/docs/messaging-api/building-bot/) · [คู่มือเพิ่ม LINE OA เข้ากลุ่ม](https://developers.line.biz/en/docs/messaging-api/group-chats/)
 
-![LINE ตัวอย่างช่อง Webhook URL ที่ลงท้ายด้วย /webhook, ปุ่ม Verify และสวิตช์ Use webhook](./images/03-line-webhook.png)
+![ช่อง Webhook URL ที่เปิดด้วยปุ่ม Edit และปุ่ม Update ใต้ช่องกรอก](./images/line-webhook-edit-empty.jpg)
+
+![ผลการทดสอบ Webhook ใน LINE Developers แสดง Success และปุ่ม OK](./images/line-webhook-verify-success.jpg)
+
+![สวิตช์ Use webhook เป็นสีเขียวหลังเปิดใช้งาน](./images/line-webhook-enabled.jpg)
 
 พิมพ์ **รหัสห้อง** ในแชตที่ต้องการรับข่าว นำรหัสที่บอทตอบไปเพิ่มเป็น Secret ชื่อ `TARGET_ID` ใน Cloudflare กด **Add variable and deploy** แล้วพิมพ์ **ข่าววันนี้** ในแชตเดิมเพื่อทดลองดูการ์ด
 

@@ -97,6 +97,8 @@
 
 พิมพ์ **รหัสห้อง** ในแชตที่ต้องการรับข่าว นำรหัสที่บอทตอบไปเพิ่มเป็น Secret ชื่อ `TARGET_ID` ใน Cloudflare กด **Add variable and deploy** แล้วพิมพ์ **ข่าววันนี้** ในแชตเดิมเพื่อทดลองดูการ์ด
 
+![ตาราง Cloudflare หลังเพิ่ม TARGET_ID เป็น Secret และแสดงว่า Value encrypted](./images/cf-demo-target-encrypted.jpg)
+
 ## เวลาส่งและตัวอย่างข้อความ
 
 **4. ตั้งเวลา 08:30 น. เวลาไทย** เปิด Worker → **Settings → Trigger events → Cron triggers → Add** เลือกแท็บ **Cron expression** ใส่ `30 1 * * *` ซึ่งตรงกับ 01:30 UTC แล้วกด **Add**  

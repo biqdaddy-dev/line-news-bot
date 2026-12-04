@@ -19,21 +19,21 @@
 
 ### 2. วางโค้ดบน Cloudflare
 
-1. เข้า [Cloudflare Dashboard](https://dash.cloudflare.com/) เลือก **Workers & Pages → Create application → Hello World** ตั้งชื่อแล้วกด **Deploy**
+1. เข้า [Cloudflare Dashboard](https://dash.cloudflare.com/) เลือก **Compute → Workers & Pages → Create application → Start with Hello World!** ตั้งชื่อแล้วกด **Deploy**
 2. เปิด Worker ที่เพิ่งสร้าง กด **Edit code**
 3. เปิดไฟล์ `line-news-bot.mjs` ที่ดาวน์โหลดด้วยโปรแกรมอ่านข้อความ เช่น Notepad หรือเปิดไฟล์บน GitHub แล้วกด **Copy raw file** คัดลอกโค้ดทั้งหมดไปวางแทนโค้ดเดิมใน Worker แล้วกด **Deploy** อีกครั้ง
 4. คัดลอก URL ของ Worker ที่ลงท้ายด้วย `workers.dev` เก็บไว้ใช้ในข้อ 4
 
 ### 3. เชื่อมบัญชี LINE กับ Worker
 
-เปิด [LINE Developers Console](https://developers.line.biz/console/) เลือก **Provider → ช่องของบอท** แล้วเปิด Cloudflare อีกแท็บ ไปที่ **Worker ของเรา → Settings → Variables and Secrets → Add** เลือกชนิด **Secret** ใส่ชื่อและค่าตามนี้
+เปิด [LINE Developers Console](https://developers.line.biz/console/) เลือก **Provider → ช่องของบอท** แล้วเปิด Cloudflare อีกแท็บ ไปที่ **Worker ของเรา → Settings → Runtime variables and secrets → Add variable** เลือก **Production** ติ๊ก **Secret** แล้วใส่ชื่อและค่าตามนี้
 
-| ช่อง Name ใน Cloudflare | สิ่งที่ต้องคัดลอกมาวางในช่อง Value |
+| ช่อง Key ใน Cloudflare | สิ่งที่ต้องคัดลอกมาวางในช่อง Value |
 | --- | --- |
 | `LINE_SECRET` | LINE แท็บ **Basic settings → Channel secret** |
 | `LINE_TOKEN` | LINE แท็บ **Messaging API → Channel access token (long-lived) → Issue** แล้วคัดลอก token |
 
-กด **Deploy** เพื่อบันทึก เก็บค่าจริงทั้งสองไว้ใน Cloudflare เท่านั้น
+เพิ่มแต่ละรายการแล้วกด **Add variable and deploy** หรือ **Add N variables and deploy** ตามจำนวนที่เพิ่ม เก็บค่าคีย์จริงทั้งสองไว้ใน Cloudflare เท่านั้น
 
 [ภาพที่ 1 และ 2 · จุดคัดลอกคีย์ LINE และช่องกรอกใน Cloudflare](./docs/setup-visual-guide.md#คีย์-line-และ-secrets)
 
@@ -44,14 +44,14 @@
 3. สแกน QR ของบอทในแท็บ **Messaging API** เพื่อเพิ่มเพื่อน เลือกปลายทางหนึ่งห้องต่อ Worker
    - **รับในแชตส่วนตัว** เปิดแชตกับบอทแล้วพิมพ์ **รหัสห้อง**
    - **รับในกลุ่ม** เปิด **Allow bot to join group chats** ในแท็บเดียวกัน เชิญบอทเข้ากลุ่มแล้วพิมพ์ **รหัสห้อง** ในกลุ่มนั้น LINE อนุญาตให้มีกลุ่มละหนึ่ง Official Account
-4. คัดลอกเฉพาะรหัสที่บอทตอบ กลับไป **Variables and Secrets → Add → Secret** ใน Cloudflare ตั้งชื่อ `TARGET_ID` วางรหัสในช่อง **Value** แล้วกด **Deploy**
+4. คัดลอกเฉพาะรหัสที่บอทตอบ กลับไป **Runtime variables and secrets → Add variable** ตั้ง **Key** เป็น `TARGET_ID` วางรหัสใน **Value** ติ๊ก **Secret** แล้วกด **Add variable and deploy** ตามที่หน้าจอแสดง
 5. พิมพ์ **ข่าววันนี้** ในแชตเดิม ถ้าเห็นการ์ด 3 หมวด ลองแตะหัวข่าวเพื่อเปิดบทความต้นทาง
 
 [ภาพที่ 3 · ช่อง Webhook URL และปุ่ม Verify](./docs/setup-visual-guide.md#webhook-และห้องรับข่าว)
 
 ### 5. ตั้งเวลาส่งทุกเช้า
 
-ใน Cloudflare เปิด **Worker ของเรา → Settings → Triggers → Cron Triggers** เพิ่มตารางเวลา `30 1 * * *` แล้วบันทึก เวลานี้คือ 01:30 UTC หรือ **08:30 น. เวลาไทย** การตั้งเวลาใหม่อาจใช้เวลาถึง 15 นาทีจึงมีผล
+ใน Cloudflare เปิด **Worker ของเรา → Settings → Trigger events → Cron triggers → Add** เลือกแท็บ **Cron expression** ใส่ `30 1 * * *` แล้วกด **Add** เวลานี้คือ 01:30 UTC หรือ **08:30 น. เวลาไทย** การตั้งเวลาใหม่อาจใช้เวลาถึง 15 นาทีจึงมีผล
 
 [ภาพที่ 4 และ 5 · ช่อง Cron และตัวอย่างการ์ดข่าว](./docs/setup-visual-guide.md#เวลาส่งและตัวอย่างข้อความ)
 

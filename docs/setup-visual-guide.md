@@ -1,6 +1,12 @@
 # ดูช่องที่ต้องกรอกใน LINE และ Cloudflare
 
-หน้านี้ใช้ภาพจำลองที่อิงชื่อเมนูในคู่มือทางการ ค่าที่แสดงเป็นค่าตัวอย่างทั้งหมด เปิดเทียบกับ [คู่มือติดตั้งฉบับเต็ม](../README.md) แล้วใช้ข้อมูลจากบัญชีและ Worker ของคุณเอง
+เปิดหน้านี้เทียบกับ [คู่มือติดตั้งฉบับเต็ม](../README.md) แล้วใช้ข้อมูลจากบัญชีและ Worker ของคุณเอง ภาพ Cloudflare จับจากเบราว์เซอร์บน Worker สาธิตเมื่อ 4 ธ.ค. 2569 โดยปิดส่วนที่ระบุบัญชีและเว้นค่าคีย์ไว้ ภาพฝั่ง LINE มีป้ายระบุว่าเป็นภาพจำลอง
+
+## สร้าง Worker
+
+ใน Cloudflare เปิด **Compute → Workers & Pages → Create application → Start with Hello World!** ตั้งชื่อในช่อง **Worker name** แล้วกด **Deploy** จากนั้นเข้า Worker ที่สร้างแล้วกด **Edit code** เพื่อวางไฟล์บอท
+
+![ภาพหน้าจอ Cloudflare จริง หน้า Deploy Hello World แสดงช่อง Worker name และปุ่ม Deploy โดยปิดส่วนชื่อบัญชี](./images/cloudflare-create-worker.jpg)
 
 ## คีย์ LINE และ Secrets
 
@@ -9,10 +15,10 @@
 
 ![LINE Developers ตัวอย่างตำแหน่ง Channel secret ใน Basic settings และ Channel access token ใน Messaging API](./images/01-line-channel-keys.png)
 
-**2. เพิ่มค่าที่ Cloudflare** เปิด Worker → **Settings → Variables and Secrets → Add** เลือกชนิด **Secret** เพิ่ม `LINE_SECRET` และ `LINE_TOKEN` จากนั้นกด **Deploy** ส่วน `TARGET_ID` ให้เพิ่มหลังบอทตอบรหัสห้องในขั้นถัดไป  
+**2. เพิ่มค่าที่ Cloudflare** เปิด Worker → **Settings → Runtime variables and secrets → Add variable** เลือก **Production** ใส่ชื่อใน **Key** และคีย์จริงใน **Value** แล้วติ๊ก **Secret** ทำสำหรับ `LINE_SECRET` และ `LINE_TOKEN` จากนั้นกด **Add variable and deploy** ตามที่หน้าจอแสดง ส่วน `TARGET_ID` ให้เพิ่มหลังบอทตอบรหัสห้องในขั้นถัดไป  
 [คู่มือ Cloudflare Secrets](https://developers.cloudflare.com/workers/configuration/secrets/#via-the-dashboard)
 
-![Cloudflare ตัวอย่างการกรอก Type เป็น Secret, Variable name เป็น LINE_SECRET และ Value เป็นค่าจาก LINE](./images/02-cloudflare-worker-secrets.png)
+![ภาพหน้าจอ Cloudflare จริง แสดงช่อง Key เป็น LINE_SECRET และติ๊ก Secret โดยเว้นช่อง Value ไว้](./images/cloudflare-add-secret.jpg)
 
 ## Webhook และห้องรับข่าว
 
@@ -21,14 +27,14 @@
 
 ![LINE ตัวอย่างช่อง Webhook URL ที่ลงท้ายด้วย /webhook, ปุ่ม Verify และสวิตช์ Use webhook](./images/03-line-webhook.png)
 
-พิมพ์ **รหัสห้อง** ในแชตที่ต้องการรับข่าว นำรหัสที่บอทตอบไปเพิ่มเป็น Secret ชื่อ `TARGET_ID` ใน Cloudflare กด **Deploy** แล้วพิมพ์ **ข่าววันนี้** ในแชตเดิมเพื่อทดลองดูการ์ด
+พิมพ์ **รหัสห้อง** ในแชตที่ต้องการรับข่าว นำรหัสที่บอทตอบไปเพิ่มเป็น Secret ชื่อ `TARGET_ID` ใน Cloudflare กด **Add variable and deploy** แล้วพิมพ์ **ข่าววันนี้** ในแชตเดิมเพื่อทดลองดูการ์ด
 
 ## เวลาส่งและตัวอย่างข้อความ
 
-**4. ตั้งเวลา 08:30 น. เวลาไทย** เปิด Worker → **Settings → Triggers → Cron Triggers** แล้วเพิ่ม `30 1 * * *` ซึ่งตรงกับ 01:30 UTC  
+**4. ตั้งเวลา 08:30 น. เวลาไทย** เปิด Worker → **Settings → Trigger events → Cron triggers → Add** เลือกแท็บ **Cron expression** ใส่ `30 1 * * *` ซึ่งตรงกับ 01:30 UTC แล้วกด **Add**  
 [คู่มือ Cloudflare Cron Triggers](https://developers.cloudflare.com/workers/configuration/cron-triggers/#via-the-dashboard)
 
-![Cloudflare ตัวอย่างการใส่ Cron expression 30 1 * * * เพื่อส่งเวลา 08:30 น. ตามเวลาไทย](./images/04-cloudflare-cron.png)
+![ภาพหน้าจอ Cloudflare จริง แสดง Cron expression 30 1 * * * และเวลา UTC รอบถัดไป](./images/cloudflare-cron-expression.jpg)
 
 **5. ลองเปิดข่าวจากการ์ด** หลังพิมพ์ **ข่าววันนี้** ให้ปัดดูหมวด SEO, Search และ AI แล้วแตะพาดหัวเพื่อเปิดหน้าเว็บต้นทาง ภาพตัวอย่างด้านล่างใช้พาดหัวสมมติ
 

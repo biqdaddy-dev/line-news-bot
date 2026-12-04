@@ -13,7 +13,7 @@
 
 ### 1. สร้างบัญชี LINE ให้บอท
 
-1. เข้า [LINE Official Account Manager](https://manager.line.biz/) สร้างบัญชี Official Account แล้วตั้งชื่อบอท
+1. เข้า [LINE Official Account Manager](https://manager.line.biz/) แล้วเลือก **บัญชี → สร้างใหม่** กรอกข้อมูลบัญชี อ่านข้อกำหนด แล้วกด **ตกลง** เมื่อสร้างสำเร็จให้กด **เสร็จสิ้น** [ดูตัวอย่างฟอร์มสร้างบัญชี](./docs/setup-visual-guide.md#สร้างบัญชี-line-oa)
 2. เปิดบัญชีที่เพิ่งสร้าง ไปที่ **Settings → Messaging API → Enable Messaging API**
 3. เลือกหรือสร้าง **Provider** เพื่อเก็บช่องของบอท หากเป็นครั้งแรก ให้ลงทะเบียนข้อมูลนักพัฒนาตามที่หน้าจอถาม
 

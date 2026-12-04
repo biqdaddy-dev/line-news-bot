@@ -34,9 +34,23 @@
 
 เปิด **ตั้งค่า → Messaging API** ถ้าสถานะแสดง **ไม่ใช้งาน** ให้กด **ใช้ Messaging API** เลือกโพรไวเดอร์ที่ดูแลช่องของคุณ อ่านข้อกำหนดแล้วกด **ยอมรับ**
 
+![ตำแหน่งเมนู Messaging API ที่ไซด์บาร์ซ้าย ใต้ตั้งค่า](./images/line-manager-messaging-sidebar.jpg)
+
 ![หน้าตั้งค่า Messaging API ของ LINE Official Account Manager ก่อนเปิดใช้งาน](./images/line-manager-enable-messaging.jpg)
 
 ![ภาพตัดเฉพาะชื่อโพรไวเดอร์ตัวอย่าง BIQDADDY และปุ่มยอมรับ](./images/line-manager-provider.jpg)
+
+หน้าถัดไปคือ **นโยบายความเป็นส่วนตัวและข้อกำหนดการใช้บริการ** ในบัญชีสาธิต เว้นว่างทั้งสองช่องได้ เพราะ LINE ระบุว่า **ไม่ระบุก็ได้** แล้วกด **ตกลง**
+
+![หน้า URL นโยบายความเป็นส่วนตัวและข้อกำหนดการใช้บริการที่เว้นว่างทั้งสองช่อง](./images/line-messaging-policy.jpg)
+
+ตรวจ **ชื่อบัญชี** และ **ชื่อโพรไวเดอร์** ที่กล่องยืนยัน แล้วกด **ตกลง** อีกครั้ง LINE แจ้งว่าหลังเชื่อมแล้วจะเปลี่ยนโพรไวเดอร์หรือยกเลิกการเชื่อมต่อไม่ได้
+
+![กล่องยืนยันใช้ Messaging API แสดงบัญชี Demo และโพรไวเดอร์ BIQDADDY](./images/line-messaging-provider-confirm.jpg)
+
+เมื่อสถานะเปลี่ยนเป็น **กำลังใช้งาน** ให้เปิด **LINE Developers Console** แล้วเข้าช่องที่ตรงกับบัญชีของคุณ
+
+![สถานะ Messaging API กำลังใช้งานใน LINE Official Account Manager](./images/line-manager-messaging-active.jpg)
 
 ## สร้าง Worker
 
@@ -46,10 +60,16 @@
 
 ## คีย์ LINE และ Secrets
 
-**1. คัดลอก Channel secret และ Channel access token** จากช่องของบอทใน LINE Developers Console ค่าทั้งสองอยู่คนละแท็บ เก็บค่าจริงไว้ในช่อง Secret ของ Cloudflare  
+**1. คัดลอก Channel secret และ Channel access token** จากช่องของบอทใน LINE Developers Console เปิด **Basic settings → Channel secret** สำหรับ `LINE_SECRET` และ **Messaging API → Channel access token (long-lived) → Issue** สำหรับ `LINE_TOKEN` เก็บค่าจริงไว้ในช่อง Secret ของ Cloudflare  
 [คู่มือ LINE Developers](https://developers.line.biz/en/docs/messaging-api/building-bot/)
 
-![LINE Developers ตัวอย่างตำแหน่ง Channel secret ใน Basic settings และ Channel access token ใน Messaging API](./images/01-line-channel-keys.png)
+![หน้าช่อง BIQDADDY News Demo ใน LINE Developers Console](./images/line-dev-demo-channel.jpg)
+
+![ตำแหน่งแท็บ Basic settings และ Messaging API ใน LINE Developers Console](./images/line-dev-channel-tabs.jpg)
+
+![แถว Channel secret ในแท็บ Basic settings โดยปิดทับค่าจริง](./images/line-dev-channel-secret.jpg)
+
+![ตำแหน่งปุ่ม Issue ใต้ Channel access token แบบ long-lived ก่อนออกคีย์](./images/line-dev-token-issue.jpg)
 
 **2. เพิ่มค่าที่ Cloudflare** เปิด Worker → **Settings → Runtime variables and secrets → Add variable** เลือก **Production** ใส่ชื่อใน **Key** และคีย์จริงใน **Value** แล้วติ๊ก **Secret** ทำสำหรับ `LINE_SECRET` และ `LINE_TOKEN` จากนั้นกด **Add variable and deploy** ตามที่หน้าจอแสดง ส่วน `TARGET_ID` ให้เพิ่มหลังบอทตอบรหัสห้องในขั้นถัดไป  
 [คู่มือ Cloudflare Secrets](https://developers.cloudflare.com/workers/configuration/secrets/#via-the-dashboard)

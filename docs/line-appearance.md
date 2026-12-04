@@ -20,6 +20,8 @@
 3. ในหัวข้อ **รูปพื้นหลัง** กด **เลือกไฟล์** แล้วจัดตำแหน่งภาพตามตัวอย่างก่อนยืนยัน
 4. ตรวจรูปที่แสดงในมือถือโดยเปิดแชตกับบอทแล้วแตะรูปโปรไฟล์เพื่อดูหน้า OA
 
+![ตำแหน่งเมนูโปรไฟล์ธุรกิจบนแถบเมนู LINE Official Account Manager](./images/line-manager-profile-menu.jpg)
+
 ![หน้าจอจริงของรูปโปรไฟล์ที่อัปโหลดแล้วในบัญชี BIQDADDY News Demo](./images/line-demo-profile-photo.jpg)
 
 ![หน้าจอจริงของรูปพื้นหลังที่อัปโหลดแล้วในบัญชี BIQDADDY News Demo](./images/line-demo-profile-cover.jpg)

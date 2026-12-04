@@ -5,8 +5,21 @@ const feeds = [
   { category: "AI", name: "Hugging Face", url: "https://huggingface.co/blog/feed.xml" },
 ];
 
-const colors = { SEO: "#166534", Search: "#1D4ED8", AI: "#6B21A8" };
+const colors = { SEO: "#16A34A", Search: "#2563EB", AI: "#7C3AED" };
 const day = 86400000;
+const perCard = 8;
+const maxCards = 12;
+const carouselBudget = 45000;
+const textEncoder = new TextEncoder();
+const bangkok = { timeZone: "Asia/Bangkok" };
+const dateWithYear = new Intl.DateTimeFormat("th-TH", { ...bangkok, day: "numeric", month: "short", year: "2-digit" });
+const dateWithoutYear = new Intl.DateTimeFormat("th-TH", { ...bangkok, day: "numeric", month: "short" });
+const timeOfDay = new Intl.DateTimeFormat("th-TH", { ...bangkok, hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+
+function clip(text, limit) {
+  const clean = text.replace(/—/g, " - ").replace(/–/g, "-").replace(/\s+/g, " ").trim();
+  return clean.length <= limit ? clean : clean.slice(0, limit - 1).trimEnd().replace(/[\uD800-\uDBFF]$/, "") + "…";
+}
 
 function readFeed(xml, base) {
   const parser = new FeedXML.SaxesParser();
@@ -40,7 +53,8 @@ function readFeed(xml, base) {
         const url = new URL(item.link.trim(), base);
         if (item.link.trim() && /^https?:$/.test(url.protocol) && item.title?.trim() && Number.isFinite(date)) {
           url.hash = "";
-          items.push({ title: item.title.trim().slice(0, 220), url: url.href, date });
+          const headline = item.title.replace(/\s+via\s+@[\w.-]+(?:\s*(?:,|&|and)\s*@[\w.-]+)*\s*$/i, "");
+          items.push({ title: clip(headline || item.title, 110), url: url.href, host: url.hostname, date });
         }
       } catch { /* Skip entries without usable links. */ }
       item = null;
@@ -49,6 +63,63 @@ function readFeed(xml, base) {
   });
   parser.write(xml).close();
   return items;
+}
+
+function headlineRow(item) {
+  const articleTime = `${dateWithoutYear.format(item.date)} ${timeOfDay.format(item.date)}`;
+  return {
+    type: "box", layout: "vertical", spacing: "xs",
+    action: { type: "uri", label: "อ่านข่าว", uri: item.url },
+    contents: [
+      { type: "text", text: item.title, weight: "bold", size: "sm", wrap: true, maxLines: 3, color: "#111827" },
+      { type: "box", layout: "baseline", spacing: "sm", contents: [
+        { type: "icon", url: `https://www.google.com/s2/favicons?domain=${encodeURIComponent(item.host)}&sz=64`, size: "xs" },
+        { type: "text", text: `${item.source} · ${articleTime}`, size: "xxs", color: "#6B7280", flex: 1 },
+      ] },
+    ],
+  };
+}
+
+function newsCard(category, group, dateLabel, part, parts) {
+  const contents = [];
+  for (const item of group.items.slice(part * perCard, (part + 1) * perCard)) {
+    if (contents.length) contents.push({ type: "separator", color: "#E5E7EB" });
+    contents.push(headlineRow(item));
+  }
+  if (!contents.length) contents.push({ type: "text", text: "ไม่มีข่าวใหม่ใน 24 ชม.", size: "sm", color: "#6B7280", wrap: true });
+  if (group.failed && part === 0) contents.push({ type: "text", text: "บางเว็บดึงข่าวไม่ได้ในรอบนี้", size: "xs", color: "#6B7280", wrap: true });
+  const title = `ข่าว ${category}` + (parts > 1 ? ` ${part + 1}/${parts}` : "");
+  const subtitle = group.total ? `${dateLabel} · ${group.total} ข่าว` : dateLabel;
+  return {
+    type: "bubble", size: "mega",
+    header: { type: "box", layout: "vertical", backgroundColor: colors[category], paddingAll: "14px", contents: [
+      { type: "text", text: title, color: "#FFFFFF", weight: "bold", size: "lg" },
+      { type: "text", text: subtitle, color: "#FFFFFFD9", size: "xs" },
+    ] },
+    body: { type: "box", layout: "vertical", spacing: "md", paddingAll: "14px", contents },
+  };
+}
+
+function carousel(groups, dateLabel) {
+  for (;;) {
+    const contents = Object.entries(groups).flatMap(([category, group]) => {
+      const parts = Math.max(1, Math.ceil(group.items.length / perCard));
+      return Array.from({ length: parts }, (_, part) => newsCard(category, group, dateLabel, part, parts));
+    });
+    const omitted = Object.values(groups).reduce((sum, g) => sum + g.total - g.items.length, 0);
+    if (omitted) {
+      contents.at(-1).footer = { type: "box", layout: "vertical", paddingAll: "12px", contents: [
+        { type: "text", text: `ยังมีอีก ${omitted} ข่าวที่ไม่ได้ใส่`, size: "xxs", color: "#6B7280", wrap: true },
+      ] };
+    }
+    const cardGroup = { type: "carousel", contents };
+    if (contents.length <= maxCards && textEncoder.encode(JSON.stringify(cardGroup)).length <= carouselBudget) return cardGroup;
+    // Trim the oldest visible headline while keeping at least one per nonempty category.
+    const oldest = Object.values(groups)
+      .filter(group => group.items.length > 1)
+      .sort((a, b) => a.items.at(-1).date - b.items.at(-1).date)[0];
+    oldest.items.pop();
+  }
 }
 
 async function news(now) {
@@ -62,25 +133,20 @@ async function news(now) {
     }
   }));
   const seen = new Set();
-  const cards = Object.entries(colors).map(([category, color]) => {
+  const groups = Object.fromEntries(Object.keys(colors).map(category => {
     const sources = buckets.filter(source => source.category === category);
-    const candidates = sources.flatMap(source => source.items.map(item => ({ ...item, source: source.name })));
-    const rows = [];
+    const candidates = sources.flatMap(source => source.items.map(item => ({ ...item, source: clip(source.name, 60) })));
+    const items = [];
     for (const item of candidates.sort((a, b) => b.date - a.date)) {
       if (item.date <= now - day || item.date > now || seen.has(item.url) || item.url.length > 1000) continue;
       seen.add(item.url);
-      rows.push({ type: "box", layout: "vertical", paddingAll: "md", action: { type: "uri", uri: item.url },
-        contents: [{ type: "text", text: item.title, wrap: true, weight: "bold", size: "sm" },
-          { type: "text", text: item.source, size: "xs", color: "#555555", margin: "sm" }] });
-      if (rows.length === 3) break;
+      items.push(item);
     }
-    if (sources.some(source => source.failed)) rows.push({ type: "text", text: "บางเว็บดึงข่าวไม่ได้ในรอบนี้", size: "xs", wrap: true });
-    if (!rows.length) rows.push({ type: "text", text: "ยังไม่มีข่าวใหม่ใน 24 ชั่วโมง", size: "sm", wrap: true });
-    return { type: "bubble", header: { type: "box", layout: "vertical", backgroundColor: color,
-      contents: [{ type: "text", text: category, color: "#FFFFFF", weight: "bold", size: "xl" }] },
-      body: { type: "box", layout: "vertical", spacing: "sm", contents: rows } };
-  });
-  return { type: "flex", altText: "BIQDADDY News · ข่าวเช้า SEO / Search / AI", contents: { type: "carousel", contents: cards } };
+    return [category, { total: items.length, items: items.slice(0, perCard * maxCards), failed: sources.some(source => source.failed) }];
+  }));
+  const dateLabel = dateWithYear.format(now);
+  const counts = Object.entries(groups).map(([category, group]) => `${category} ${group.total}`).join(", ");
+  return { type: "flex", altText: `BIQDADDY News · ${dateLabel} · ${counts}`, contents: carousel(groups, dateLabel) };
 }
 
 async function line(env, action, payload) {

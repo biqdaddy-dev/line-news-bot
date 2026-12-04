@@ -99,6 +99,10 @@
 
 ![ตาราง Cloudflare หลังเพิ่ม TARGET_ID เป็น Secret และแสดงว่า Value encrypted](./images/cf-demo-target-encrypted.jpg)
 
+ถ้า LINE ส่งข้อความตอบกลับทั่วไปมาคู่กับการ์ด เข้า **LINE Official Account Manager → ตั้งค่า → ตั้งค่าการตอบกลับ** แล้วปิด **ข้อความตอบกลับอัตโนมัติ** โดยเปิด **Webhook** ไว้
+
+![หน้า LINE Official Account Manager ที่เปิด Webhook และปิดข้อความตอบกลับอัตโนมัติ มีตำแหน่งเมนูด้านซ้าย](./images/line-manager-auto-reply-off.jpg)
+
 ## เวลาส่งและตัวอย่างข้อความ
 
 **4. ตั้งเวลา 08:30 น. เวลาไทย** เปิด Worker → **Settings → Trigger events → Cron triggers → Add** เลือกแท็บ **Cron expression** ใส่ `30 1 * * *` ซึ่งตรงกับ 01:30 UTC แล้วกด **Add**  
@@ -106,6 +110,6 @@
 
 ![ภาพหน้าจอ Cloudflare จริง แสดง Cron expression 30 1 * * * และเวลา UTC รอบถัดไป](./images/cloudflare-cron-expression.jpg)
 
-**5. ลองเปิดข่าวจากการ์ด** หลังพิมพ์ **ข่าววันนี้** ให้ปัดดูหมวด SEO, Search และ AI แล้วแตะพาดหัวเพื่อเปิดหน้าเว็บต้นทาง ภาพตัวอย่างด้านล่างใช้พาดหัวสมมติ
+**5. ลองเปิดข่าวจากการ์ด** หลังพิมพ์ **ข่าววันนี้** ให้ปัดดูหมวด SEO, Search และ AI แล้วแตะพาดหัวเพื่อเปิดหน้าเว็บต้นทาง ภาพด้านล่างตัดจากแชต BIQDADDY News Demo หลังบอทตอบจริง รอบนี้หมวด Search ไม่มีข่าวใหม่ใน 24 ชั่วโมง
 
-![ตัวอย่าง Flex Message แบบ Carousel มีการ์ด SEO สีเขียว Search สีน้ำเงิน และ AI สีม่วง](./images/05-line-flex-example.png)
+![การ์ดจริงจาก LINE ของ BIQDADDY News Demo แยกหมวด SEO, Search และ AI มีไอคอนเว็บ ชื่อแหล่ง เวลา และเส้นคั่นระหว่างข่าว](./images/line-live-carousel.png)

@@ -20,6 +20,24 @@
 
 ![ภาพหน้าจอจริงหลังสร้างบัญชีสำเร็จ แสดงปุ่มไป LINE Official Account Manager](./images/line-account-created.jpg)
 
+## หน้าต้อนรับและรูปบัญชี
+
+ในหน้า **ยินดีต้อนรับ (1/2)** กด **ต่อไป** หน้า **เริ่มด้วยการเพิ่มเพื่อน (2/2)** เลือก **ไปหน้าหลัก** เพื่อไปตั้งค่าก่อน คุณเพิ่มบอทเป็นเพื่อนได้ภายหลังเพื่อทดลองส่งข้อความ
+
+![หน้าต้อนรับ LINE Official Account Manager และปุ่มต่อไป](./images/line-welcome-first.jpg)
+
+![หน้าเริ่มด้วยการเพิ่มเพื่อนและปุ่มไปหน้าหลัก](./images/line-welcome-add-friends.jpg)
+
+หากต้องการใส่รูปบัญชี ให้เข้าที่ **โปรไฟล์ธุรกิจ → ตั้งค่าข้อมูลโปรไฟล์** ดู [ภาพจริงของช่องรูปโปรไฟล์และรูปพื้นหลัง](./line-appearance.md#ตั้งรูปโปรไฟล์และปกของ-line-official-account)
+
+## เปิด Messaging API
+
+เปิด **ตั้งค่า → Messaging API** ถ้าสถานะแสดง **ไม่ใช้งาน** ให้กด **ใช้ Messaging API** เลือกโพรไวเดอร์ที่ดูแลช่องของคุณ อ่านข้อกำหนดแล้วกด **ยอมรับ**
+
+![หน้าตั้งค่า Messaging API ของ LINE Official Account Manager ก่อนเปิดใช้งาน](./images/line-manager-enable-messaging.jpg)
+
+![ภาพตัดเฉพาะชื่อโพรไวเดอร์ตัวอย่าง BIQDADDY และปุ่มยอมรับ](./images/line-manager-provider.jpg)
+
 ## สร้าง Worker
 
 ใน Cloudflare เปิด **Compute → Workers & Pages → Create application → Start with Hello World!** ตั้งชื่อในช่อง **Worker name** แล้วกด **Deploy** จากนั้นเข้า Worker ที่สร้างแล้วกด **Edit code** เพื่อวางไฟล์บอท

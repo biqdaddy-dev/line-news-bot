@@ -11,6 +11,10 @@
 
 ![ภาพหน้าจอจริงของแบบฟอร์มสร้าง LINE Official Account แสดงช่องชื่อบัญชี ประเทศ และประเภทธุรกิจ โดยเว้นช่องอีเมล](./images/line-create-account.jpg)
 
+ที่ด้านล่างของฟอร์ม กด **ตกลง** หลังอ่านข้อกำหนด เมื่อสร้างบัญชีสำเร็จให้กด **เสร็จสิ้น** ในหน้าถัดไป
+
+![ภาพหน้าจอจริงของปุ่มตกลงใต้ข้อกำหนดการใช้บริการ LINE Official Account ก่อนยืนยันสร้างบัญชี](./images/line-create-confirmation.jpg)
+
 ## สร้าง Worker
 
 ใน Cloudflare เปิด **Compute → Workers & Pages → Create application → Start with Hello World!** ตั้งชื่อในช่อง **Worker name** แล้วกด **Deploy** จากนั้นเข้า Worker ที่สร้างแล้วกด **Edit code** เพื่อวางไฟล์บอท
